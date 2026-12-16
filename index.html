@@ -10,7 +10,7 @@ input[type=text]{flex:1;min-width:126px}
 summary{cursor:pointer;font-weight:bold;font-size:19px;padding:6px 0}
 li,p{line-height:1.5;margin:8px 0}ol,ul{padding-left:22px}
 #undo{position:sticky;bottom:6px;background:#193e2e;padding:6px;border-radius:8px}
-</style><header><small>20–27 DEC / NORGE / VOL. 14</small><h1>GAUSTA<br>CHRISTMAS</h1><b class="banner">CHRISTMAS IS MASSIVE</b><svg viewBox="0 0 350 100" preserveAspectRatio="none"><path d="M0 100L70 30 110 75 185 4 260 75 305 35 350 100Z" fill="#789681"/><path d="M45 55L70 30 91 51 70 45 60 56ZM145 44L185 4 222 40 190 30 177 43 170 32Z" fill="#fff4d8"/></svg><a class="btn" href="https://open.spotify.com/search/Merry%20Junglistmas%20Stereo%20Nuttah" target="_blank" rel="noopener">▶ Spotify – Merry Junglistmas (sökning)</a><button id="login">Anslut Dropbox</button><button id="sync">Synka nu</button><button id="logout">Koppla från</button><small id="status" role="status"></small></header><nav id="nav"></nav><main id="main"></main><script src="recept.js"></script><script>
+</style><header><small>20–27 DEC / NORGE / VOL. 14.1</small><h1>GAUSTA<br>CHRISTMAS</h1><b class="banner">CHRISTMAS IS MASSIVE</b><svg viewBox="0 0 350 100" preserveAspectRatio="none"><path d="M0 100L70 30 110 75 185 4 260 75 305 35 350 100Z" fill="#789681"/><path d="M45 55L70 30 91 51 70 45 60 56ZM145 44L185 4 222 40 190 30 177 43 170 32Z" fill="#fff4d8"/></svg><a class="btn" href="https://open.spotify.com/search/Merry%20Junglistmas%20Stereo%20Nuttah" target="_blank" rel="noopener">▶ Spotify – Merry Junglistmas (sökning)</a><button id="login">Anslut Dropbox</button><button id="sync">Synka nu</button><button id="logout">Koppla från</button><small id="status" role="status"></small></header><nav id="nav"></nav><main id="main"></main><script src="recept.js"></script><script>
 const key='83pdfbnb5mmek7q',redirect='https://snoleoparden74-cmd.github.io/gausta-christmas/',path='/status.json',store='gausta13-status',auth='gausta13-auth';
 let state=JSON.parse(localStorage.getItem(store)||'{}'),token=JSON.parse(localStorage.getItem(auth)||'null'),busy=false,again=false,received=false,tab=0;
 const data=[
@@ -31,7 +31,9 @@ const editable=new Set(['Veckoplan','Tisdag','Fredag','Norge','Julbord','Frukost
 const freeze='Frysvaror',cold='Kylvaror',dry='Skafferi och utrustning',home='Förbrukas hemma'
 const destinations=[freeze,cold,dry,home]
 const undoStack=[]
-const checked=id=>!!state[id]?.v
+// Egna raders innehåll och avbockningar synkas var för sig.
+const checkKey=id=>id.startsWith('egen|')?'kryss|'+id:id
+const checked=id=>state[checkKey(id)]?.v===true
 const deleted=id=>checked('bort|'+id)
 const normalize=s=>s.trim().replace(/\s+/g,' ').toLocaleLowerCase('sv')
 function write(id,v){
@@ -102,14 +104,14 @@ function view(name){
       // Samma vitlök utan angiven mängd visas en gång. Övriga överlapp
       // (citron, gul lök, palsternacka) avser skilda mängder och ändamål.
       rows=fri.filter(item=>checked(item.id)||!tue.some(r=>
-        checked(r.id)&&!state[r.id].fredag&&normalize(r.text)===normalize(item.text)))
+        checked(r.id)&&!state[checkKey(r.id)].fredag&&normalize(r.text)===normalize(item.text)))
       for(const item of rows){
         if(item.id.startsWith('egen|'))continue
         if(['Gul lök','Palsternacka 200 g','Citron 2'].includes(item.text))
           item.caption=item.text+' • till stugan'
       }
       for(const r of tue){
-        if(checked(r.id)&&!state[r.id].fredag)continue
+        if(checked(r.id)&&!state[checkKey(r.id)].fredag)continue
         const match=rows.find(x=>normalize(x.text)===normalize(r.text))
         if(match){
           match.link=r.id
@@ -133,11 +135,11 @@ function rowElement(r,edit){
   box.type='checkbox'
   box.checked=checked(r.id)
   box.onchange=()=>{
-    write(r.id,box.checked)
-    if(r.moved)state[r.id].fredag=true
+    write(checkKey(r.id),box.checked)
+    if(r.moved)state[checkKey(r.id)].fredag=true
     if(r.link){
-      write(r.link,box.checked)
-      state[r.link].fredag=true
+      write(checkKey(r.link),box.checked)
+      state[checkKey(r.link)].fredag=true
     }
     commit()
   }
