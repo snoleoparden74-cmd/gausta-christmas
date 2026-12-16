@@ -1,6 +1,18 @@
-<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gausta Christmas</title><style>body{margin:auto;max-width:900px;background:#102820;color:#fff4d8;font:16px system-ui}header,main,nav{padding:18px}header{background:#193e2e}h1{font-size:clamp(40px,9vw,80px);line-height:.9;margin:20px 0;color:#edc36a}b.banner{background:#982b32;padding:8px;color:white}button,a.btn{display:inline-block;background:#edc36a;color:#142b20;border:0;border-radius:8px;padding:12px;margin:3px;font-weight:bold;text-decoration:none;cursor:pointer}section{background:#f4e7c8;color:#142b20;border-radius:12px;padding:16px;margin:12px 0}label{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #bbb}input{accent-color:#296547;width:20px;height:20px}small{display:block}nav button.active{background:#982b32;color:white}svg{width:100%;height:100px}</style><header><small>20–27 DEC / NORWAY / VOL. 13</small><h1>GAUSTA<br>CHRISTMAS</h1><b class="banner">CHRISTMAS IS MASSIVE</b><svg viewBox="0 0 350 100" preserveAspectRatio="none"><path d="M0 100L70 30 110 75 185 4 260 75 305 35 350 100Z" fill="#789681"/><path d="M45 55L70 30 91 51 70 45 60 56ZM145 44L185 4 222 40 190 30 177 43 170 32Z" fill="#fff4d8"/></svg><a class="btn" href="https://open.spotify.com/search/Merry%20Junglistmas%20Stereo%20Nuttah" target="_blank" rel="noopener">▶ Spotify – Merry Junglistmas (sökning)</a><button id="login">Anslut Dropbox</button><button id="sync">Synka nu</button><button id="logout">Koppla från</button><small id="status" role="status"></small></header><nav id="nav"></nav><main id="main"></main><script>
+<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gausta Christmas</title><style>body{margin:auto;max-width:900px;background:#102820;color:#fff4d8;font:16px system-ui}header,main,nav{padding:18px}header{background:#193e2e}h1{font-size:clamp(40px,9vw,80px);line-height:.9;margin:20px 0;color:#edc36a}b.banner{background:#982b32;padding:8px;color:white}button,a.btn{display:inline-block;background:#edc36a;color:#142b20;border:0;border-radius:8px;padding:12px;margin:3px;font-weight:bold;text-decoration:none;cursor:pointer}section{background:#f4e7c8;color:#142b20;border-radius:12px;padding:16px;margin:12px 0}label{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #bbb}input{accent-color:#296547;width:20px;height:20px}small{display:block}nav button.active{background:#982b32;color:white}svg{width:100%;height:100px}
+*{box-sizing:border-box}input{flex:none}h1{font-size:clamp(34px,9vw,80px)}
+.row,form{display:flex;align-items:center;gap:6px}
+.row{border-bottom:1px solid #142b2033}
+label{flex:1;min-width:0;border:0;align-items:center;overflow-wrap:anywhere}
+.trash{background:none;color:#635144;font-size:19px;margin:0}
+form{flex-wrap:wrap;margin-top:12px}
+input[type=text],select{width:100%;height:44px;font:inherit;border:1px solid #789681;border-radius:8px;padding:6px;background:white;color:#142b20}
+input[type=text]{flex:1;min-width:126px}
+summary{cursor:pointer;font-weight:bold;font-size:19px;padding:6px 0}
+li,p{line-height:1.5;margin:8px 0}ol,ul{padding-left:22px}
+#undo{position:sticky;bottom:6px;background:#193e2e;padding:6px;border-radius:8px}
+</style><header><small>20–27 DEC / NORGE / VOL. 14</small><h1>GAUSTA<br>CHRISTMAS</h1><b class="banner">CHRISTMAS IS MASSIVE</b><svg viewBox="0 0 350 100" preserveAspectRatio="none"><path d="M0 100L70 30 110 75 185 4 260 75 305 35 350 100Z" fill="#789681"/><path d="M45 55L70 30 91 51 70 45 60 56ZM145 44L185 4 222 40 190 30 177 43 170 32Z" fill="#fff4d8"/></svg><a class="btn" href="https://open.spotify.com/search/Merry%20Junglistmas%20Stereo%20Nuttah" target="_blank" rel="noopener">▶ Spotify – Merry Junglistmas (sökning)</a><button id="login">Anslut Dropbox</button><button id="sync">Synka nu</button><button id="logout">Koppla från</button><small id="status" role="status"></small></header><nav id="nav"></nav><main id="main"></main><script src="recept.js"></script><script>
 const key='83pdfbnb5mmek7q',redirect='https://snoleoparden74-cmd.github.io/gausta-christmas/',path='/status.json',store='gausta13-status',auth='gausta13-auth';
-let state=JSON.parse(localStorage.getItem(store)||'{}'),token=JSON.parse(localStorage.getItem(auth)||'null'),busy=false,again=false,tab=0;
+let state=JSON.parse(localStorage.getItem(store)||'{}'),token=JSON.parse(localStorage.getItem(auth)||'null'),busy=false,again=false,received=false,tab=0;
 const data=[
 ['Meny',{'Sön 20':['Citronpasta med smörstekt lax och champagne'],'Mån 21':['Lammentrecôte, Peka, rödvinssås, haricots verts'],'Tis 22':['Fylld kyckling med rotfrukter'],'Ons 23':['Ryggbiff, krossad potatis, bearnaise'],'Tor 24':['Julbord lunch','Citronlinguine med pilgrimsmusslor kväll'],'Fre 25':['Lammstek, Peka, rödvinssås'],'Lör 26':['Salsicciapasta'],'Sön 27':['Hemresa']}],
 ['Veckoplan',{'Tis 15':['Handla torrvaror och frysvaror','Frys bröd'],'Ons 16':['Laga köttfärssås','Frys fyra portionspåsar'],'Tor 17':['Laga kycklingfyllning och frys','Mät upp kavringens torrvaror'],'Fre 18':['Handla färskvaror','Frys kylklampar'],'Lör 19':['Packa kök, skidor och torrvaror','Kontrollera tull och väglag','Ladda EX90 och förkyl boxar'],'Sön 20':['07.00 packa kylvaror','07.15 packa frysvaror','08.00 avresa','Vid ankomst lägg mat i kyl/frys','Tina kyckling och lammentrecôte'],'Mån 21':['Handla i Norge','Tina fyllning'],'Tis 22':['Tina ryggbiff'],'Ons 23':['Baka kavring','Tina lammstek och skaldjur enligt förpackning'],'Tor 24':['Gör julbord till lunch','Laga linguine på kvällen'],'Fre 25':['Tina salsiccia'],'Lör 26':['Förbered färdkost och packning']}],
@@ -12,16 +24,237 @@ const data=[
 ['Frukost & lunch',{'Frukost':['Hönökaka, vörtbröd, skinka, ost, ägg, gröt, juice, kaffe'],'Lunch':['Korv och stekt ägg','Köttbullar och makaroner','Köttfärssås och spaghetti','Julsmörgåsar och rester'],'Barnmiddagar':['Korv, köttbullar eller köttfärssås med pasta']}],
 ['Packa',{'Frys':['Lammentrecôte','Ryggbiff','Lammstek','Hel kyckling','Köttfärssås','Kycklingfyllning','Pilgrimsmusslor','Sashimilax','Frysta örter och grönsaker'],'Kyl':['Söndagens lax','Korv och salsiccia','Peka','Mejeri','Ägg','Skinka och ost','Sill och ansjovis','Babyspenat'],'Torrt':['Bröd','Kavringens ingredienser','Pasta','Havregryn','Kaffe','Juice','Champagne och vin','Såser och kryddor','Lök och citron'],'Resa':['Skidor, pjäxor, stavar','Hjälmar och goggles','Skidkläder och underställ','Laddkabel och laddare','Färdkost och vatten']}],
 ['Kök',{'Utrustning':['Kockkniv','Filékniv','Skalkniv','2 skärbrädor','Skalare','Rivjärn','Stekpanna','Tång och stekspade','Termometer','Muffinsplåt och formar','2 brödformar','Bunke och slev','Decilitermått','Steksnöre','Ugnsform','Durkslag','Vinöppnare och glas'],'Förbrukning':['Två kylboxar','Kylklampar','Kyltermometer','Folie','Bakplåtspapper','Plastfolie','Fryspåsar','Matlådor','Handdukar','Diskmedel','Hushållspapper']}],
-['Kylkedja',{'Transport':['Förkyl boxar','Packa fryst och kylt separat','Håll kylvaror högst +4 °C','Öppna inte boxar på vägen','Lägg direkt i kyl/frys vid ankomst'],'Upptining':['Sön: kyckling och lammentrecôte','Mån: fyllning','Tis: ryggbiff','Ons: lammstek, musslor och sashimilax enligt förpackning','Fre: salsiccia']}],
-['Tull',{'Kontroll':['Ingen rå potatis','Väg kött, chark och ost','Kontrollera alkoholkvot och värdegräns','Kontrollera smittrestriktioner','Spara kvitton']}],
-['Priser',{'Strategi':['Ta med svenska specialvaror och befintligt kött','Köp potatis i Norge','Tidigare prisreferenser ej verifierade för Pose & Sekk']}]];
+['Kylkedja',{'Transport':['Förkyl boxar','Packa fryst och kylt separat','Håll kylvaror högst +4 °C','Öppna inte boxar på vägen','Lägg direkt i kyl/frys vid ankomst'],'Upptining':['Sön: kyckling och lammentrecôte','Mån: fyllning','Tis: ryggbiff','Ons: lammstek, musslor och sashimilax enligt förpackning','Fre: salsiccia']}]];
 const $=id=>document.getElementById(id),status=s=>$('status').textContent=s;
 function save(){localStorage.setItem(store,JSON.stringify(state))}
-function render(){ $('nav').replaceChildren();data.forEach(([name,groups],i)=>{let b=document.createElement('button');b.textContent=name;b.className=i===tab?'active':'';b.onclick=()=>{tab=i;render()};$('nav').append(b)});$('main').replaceChildren();for(const [group,items] of Object.entries(data[tab][1])){let sec=document.createElement('section'),h=document.createElement('h2');h.textContent=group;sec.append(h);for(const item of items){let id=data[tab][0]+'|'+group+'|'+item,l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=!!state[id]?.v;c.onchange=()=>{state[id]={v:c.checked,t:Date.now()};save();sync()};l.append(c,document.createTextNode(item));sec.append(l)}$('main').append(sec)}}
+const editable=new Set(['Veckoplan','Tisdag','Fredag','Norge','Julbord','Frukost & lunch','Packa','Kök','Kylkedja'])
+const freeze='Frysvaror',cold='Kylvaror',dry='Skafferi och utrustning',home='Förbrukas hemma'
+const destinations=[freeze,cold,dry,home]
+const undoStack=[]
+const checked=id=>!!state[id]?.v
+const deleted=id=>checked('bort|'+id)
+const normalize=s=>s.trim().replace(/\s+/g,' ').toLocaleLowerCase('sv')
+function write(id,v){
+  state[id]={v,t:Math.max(Date.now(),(state[id]?.t||0)+1)}
+}
+function commit(){
+  save()
+  render()
+  sync()
+}
+function destination(group,text){
+  if(group==='Förberedelser')return home
+  if(/^(Hönökaka|Vörtbröd|Pilgrimsmusslor|Köttbullar|Haricots|Fryst|Sashimilax|Salsiccia)/.test(text))return freeze
+  if(/^(Gul lök|Vitlök|Rödlök)/.test(text))return dry
+  if(['Julvaror','Frys och hållbart','Färskvaror'].includes(group))return cold
+  return dry
+}
+// Behåll ursprunglig identitet oavsett visningsnamn och flik.
+function originals(name){
+  const groups=data.find(([n])=>n===name)[1]
+  const rows=Object.entries(groups).flatMap(([group,items])=>items.map(text=>({
+    group,text,id:[name,group,text].join('|'),dest:destination(group,text)
+  })))
+  for(const [key,{v}] of Object.entries(state)){
+    if(key.startsWith('egen|')&&v?.name===name&&typeof v.text==='string')
+      rows.push({...v,id:key})
+  }
+  return rows.filter(r=>!deleted(r.id))
+}
+const packGroups={Frys:freeze,Kyl:cold,Torrt:dry,Resa:'Resa'}
+const aliases={
+  'Pilgrimsmusslor 300 g':'Frys|Pilgrimsmusslor','Sashimilax 250–300 g':'Frys|Sashimilax',
+  'Laxfilé 300 g':'Kyl|Söndagens lax','Peka 1,6 kg':'Kyl|Peka','Ägg ca 36':'Kyl|Ägg',
+  'Babyspenat 65 g':'Kyl|Babyspenat','Havregryn 1 kg':'Torrt|Havregryn',
+  'Kaffe 500 g':'Torrt|Kaffe','Juice 4 l':'Torrt|Juice'
+}
+function packing(bought){
+  const rows=originals('Packa').filter(r=>r.id.startsWith('egen|')||r.group==='Resa'||
+    ['Lammentrecôte','Ryggbiff','Lammstek','Hel kyckling','Köttfärssås','Kycklingfyllning'].includes(r.text))
+  for(const r of rows)r.group=packGroups[r.group]||r.group
+  for(const r of bought){
+    if(!destinations.slice(0,3).includes(r.dest))continue
+    const alias=!r.id.startsWith('egen|')&&aliases[r.text]
+    const id=alias?'Packa|'+alias:'packning|'+r.id
+    if(!deleted(id)&&!rows.some(x=>normalize(x.text)===normalize(r.text)))
+      rows.push({id,text:r.text,group:r.dest})
+  }
+  // Äldre samlingsrader är kvitton, inte bevis på att varje delvara packats.
+  return rows
+}
+function view(name){
+  let groups=Object.keys(data.find(([n])=>n===name)[1]),rows=originals(name)
+  if(name==='Veckoplan'){
+    for(const r of rows)if(!r.id.startsWith('egen|')&&r.text==='Mät upp kavringens torrvaror')r.text='Blanda kavringens torra ingredienser och förpacka dem inför resan'
+    const id='Veckoplan|Tor 17|Kontrollera fredagsinköp'
+    if(!deleted(id))rows.push({id,group:'Tor 17',text:'Kontrollera vilka varor på fredagens inköpslista som redan finns hemma'})
+  }
+  if(name==='Julbord')for(const r of rows)if(!r.id.startsWith('egen|'))
+    r.text=r.text.replace(' Kontrollera Tasteline-original.','').replace('25–30 min','25–35 min').replace('55–65 min','60–75 min')
+  if(['Tisdag','Fredag','Packa'].includes(name)){
+    const tue=originals('Tisdag'),fri=originals('Fredag')
+    if(name==='Packa'){
+      groups=Object.values(packGroups)
+      rows=packing([...tue,...fri].filter(r=>checked(r.id)))
+    }
+    if(name==='Fredag'){
+      groups.push(...Object.keys(data[3][1]))
+      // Samma vitlök utan angiven mängd visas en gång. Övriga överlapp
+      // (citron, gul lök, palsternacka) avser skilda mängder och ändamål.
+      rows=fri.filter(item=>checked(item.id)||!tue.some(r=>
+        checked(r.id)&&!state[r.id].fredag&&normalize(r.text)===normalize(item.text)))
+      for(const item of rows){
+        if(item.id.startsWith('egen|'))continue
+        if(['Gul lök','Palsternacka 200 g','Citron 2'].includes(item.text))
+          item.caption=item.text+' • till stugan'
+      }
+      for(const r of tue){
+        if(checked(r.id)&&!state[r.id].fredag)continue
+        const match=rows.find(x=>normalize(x.text)===normalize(r.text))
+        if(match){
+          match.link=r.id
+          if(match.text==='Vitlök')match.caption='Vitlök • till förberedelser och stugan'
+          continue
+        }
+        rows.push({...r,moved:true})
+      }
+    }
+  }
+  return {groups,rows}
+}
+function element(tag,text){
+  const el=document.createElement(tag)
+  if(text!==undefined)el.textContent=text
+  return el
+}
+function rowElement(r,edit){
+  const line=element('div'),label=element('label'),box=element('input')
+  line.className='row'
+  box.type='checkbox'
+  box.checked=checked(r.id)
+  box.onchange=()=>{
+    write(r.id,box.checked)
+    if(r.moved)state[r.id].fredag=true
+    if(r.link){
+      write(r.link,box.checked)
+      state[r.link].fredag=true
+    }
+    commit()
+  }
+  label.append(box,document.createTextNode(r.caption||r.text))
+  line.append(label)
+  if(edit){
+    const remove=element('button','🗑︎')
+    remove.className='trash'
+    remove.setAttribute('aria-label','Ta bort '+r.text)
+    remove.onclick=()=>{
+      const ids=[r.id,r.link].filter(Boolean)
+      ids.forEach(id=>write('bort|'+id,true))
+      undoStack.push(ids)
+      commit()
+    }
+    line.append(remove)
+  }
+  return line
+}
+function addForm(name,group){
+  const form=element('form'),input=element('input'),select=element('select')
+  input.type='text'
+  input.required=true
+  input.placeholder='Ny rad'
+  input.setAttribute('aria-label','Ny rad i '+group)
+  if(['Tisdag','Fredag'].includes(name)){
+    destinations.forEach(d=>select.append(element('option',d)))
+    select.value=destination(group,'')
+    select.setAttribute('aria-label','Packas som')
+    form.append(select)
+  }
+  form.append(input,element('button','Lägg till'))
+  input.oninput=()=>input.setCustomValidity('')
+  form.onsubmit=e=>{
+    e.preventDefault()
+    const text=input.value.trim()
+    const existing=['Tisdag','Fredag'].includes(name)?[...originals('Tisdag'),...originals('Fredag')]:view(name).rows.filter(r=>name==='Packa'||r.group===group)
+    if(!text||existing.some(r=>normalize(r.text)===normalize(text))){
+      input.setCustomValidity(text?'Raden finns redan.':'Skriv en artikel.')
+      input.reportValidity()
+      return
+    }
+    const id='egen|'+Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')
+    write(id,{name,group,text,dest:select.value})
+    input.value=""
+    commit()
+  }
+  return form
+}
+function render(){
+  const name=data[tab][0],main=$('main')
+  // Bakgrundssynk får inte avbryta pågående inmatning.
+  const drafts=[...main.querySelectorAll('form')].map(f=>[f.dataset.key,f.querySelector('input').value,f.querySelector('select')?.value])
+  const open=[...main.querySelectorAll('details[open]')].map(d=>d.firstChild.textContent)
+  const focus=document.activeElement?.closest('form')?.dataset.key
+  $('nav').replaceChildren()
+  data.forEach(([title],i)=>{
+    const b=element('button',title)
+    b.className=i===tab?'active':''
+    b.onclick=()=>{tab=i;render()}
+    $('nav').append(b)
+  })
+  main.replaceChildren()
+  if(name==='Recept'){
+    showRecipes(main)
+    for(const d of main.querySelectorAll('details'))d.open=open.includes(d.firstChild.textContent)
+    return
+  }
+  const {groups,rows}=view(name),edit=editable.has(name)
+  if(token&&!received&&['Tisdag','Fredag','Packa'].includes(name))
+    main.append(element('p','Visar lokalt sparade uppgifter tills Dropbox har synkroniserats.'))
+  if(name==='Tisdag')main.append(element('p','Inköpshistorik • Ej avbockade varor visas även på fredag. Ändra här om ett köp blev fel.'))
+  if(name==='Julbord')main.append(element('p','Egna anpassningar • Se Recept för mängder och steg.'))
+  if(name==='Fredag')main.append(element('p','Här ingår det som återstår från tisdagen. Överflyttade köp kan avmarkeras här. Förberedelser används hemma.'))
+  if(name==='Packa')main.append(element('p','Inköpta varor visas här. Bocka av först när du har packat. Se även Kök för köksutrustning.'))
+  if(name==='Fredag'&&checked('Tisdag|Förberedelser|Vitlök')&&!deleted('Tisdag|Förberedelser|Vitlök')&&!checked('Fredag|Färskvaror|Vitlök'))
+    main.append(element('p','Vitlök är inköpt. Kontrollera att det räcker även till stugan efter förberedelserna hemma.'))
+  for(const group of groups){
+    const sec=element('section')
+    sec.append(element('h2',group))
+    for(const r of rows.filter(r=>r.group===group))sec.append(rowElement(r,edit))
+    if(edit){
+      const f=addForm(name,group)
+      f.dataset.key=name+'|'+group
+      const draft=drafts.find(([k])=>k===f.dataset.key)
+      if(draft){
+        f.querySelector('input').value=draft[1]
+        if(draft[2])f.querySelector('select').value=draft[2]
+      }
+      sec.append(f)
+    }
+    main.append(sec)
+  }
+  if(name==='Packa'){
+    const history=originals(name).filter(r=>checked(r.id)&&!rows.some(x=>x.id===r.id))
+    if(history.length){
+      const d=element('details')
+      d.append(element('summary','Tidigare avbockningar • VOL. 13'))
+      history.forEach(r=>d.append(rowElement(r,true)))
+      main.append(d)
+    }
+  }
+  for(const f of main.querySelectorAll('form'))if(f.dataset.key===focus)f.querySelector('input').focus({preventScroll:true})
+  if(undoStack.length){
+    const bar=element('div'),undo=element('button','Ångra borttagning')
+    bar.id='undo'
+    undo.onclick=()=>{undoStack.pop().forEach(id=>write('bort|'+id,false));commit()}
+    bar.append(undo)
+    main.append(bar)
+  }
+  for(const d of main.querySelectorAll('details'))d.open=open.includes(d.firstChild.textContent)
+}
+
 async function login(){let v=Array.from(crypto.getRandomValues(new Uint8Array(48)),x=>x.toString(16).padStart(2,'0')).join(''),s=crypto.randomUUID(),hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),challenge=btoa(String.fromCharCode(...new Uint8Array(hash))).replace(/=/g,'').replace(/\+/g,'-').replace(/\//g,'_');sessionStorage.setItem('gausta-pkce',JSON.stringify({v,s}));location.href='https://www.dropbox.com/oauth2/authorize?'+new URLSearchParams({client_id:key,response_type:'code',code_challenge:challenge,code_challenge_method:'S256',redirect_uri:redirect,state:s,token_access_type:'offline'})}
 async function exchange(params){let r=await fetch('https://api.dropboxapi.com/oauth2/token',{method:'POST',body:new URLSearchParams({...params,client_id:key})});if(!r.ok)throw Error('Dropbox-inloggning misslyckades');let x=await r.json();token={...x,refresh_token:x.refresh_token||token?.refresh_token,expires:Date.now()+x.expires_in*1000};localStorage.setItem(auth,JSON.stringify(token))}
 async function access(){if(!token)throw Error('Anslut Dropbox först');if(Date.now()>token.expires-60000)await exchange({grant_type:'refresh_token',refresh_token:token.refresh_token});return token.access_token}
-async function sync(){if(!token){status('Sparat lokalt • Dropbox ej anslutet');return}if(busy){again=true;return}busy=true;try{let a=await access(),headers={Authorization:'Bearer '+a};for(let attempt=0;attempt<4;attempt++){let r=await fetch('https://content.dropboxapi.com/2/files/download',{method:'POST',headers:{...headers,'Dropbox-API-Arg':JSON.stringify({path})}}),rev=null,remote={};if(r.ok){rev=JSON.parse(r.headers.get('Dropbox-API-Result')).rev;remote=await r.json()}else{let e=await r.json();if(r.status!==409||!e.error_summary?.startsWith('path/not_found'))throw Error('Kunde inte läsa Dropbox')}for(let [k,v] of Object.entries(remote)){if(v&&typeof v.t==='number'&&(!state[k]||v.t>state[k].t))state[k]=v}save();let snapshot=JSON.stringify(state);r=await fetch('https://content.dropboxapi.com/2/files/upload',{method:'POST',headers:{...headers,'Content-Type':'application/octet-stream','Dropbox-API-Arg':JSON.stringify({path,mode:rev?{'.tag':'update',update:rev}:'add',autorename:false,mute:true,strict_conflict:true})},body:snapshot});if(r.ok){status('Synkroniserat '+new Date().toLocaleTimeString('sv-SE'));render();return}if(r.status!==409)throw Error('Kunde inte spara Dropbox')}throw Error('Synkkonflikt – försök igen')}catch(e){status('Sparat lokalt • '+e.message)}finally{busy=false;if(again){again=false;sync()}}}
+async function sync(){if(!token){status('Sparat lokalt • Dropbox ej anslutet');return}if(busy){again=true;return}busy=true;try{let a=await access(),headers={Authorization:'Bearer '+a};for(let attempt=0;attempt<4;attempt++){let r=await fetch('https://content.dropboxapi.com/2/files/download',{method:'POST',headers:{...headers,'Dropbox-API-Arg':JSON.stringify({path})}}),rev=null,remote={};if(r.ok){rev=JSON.parse(r.headers.get('Dropbox-API-Result')).rev;remote=await r.json()}else{let e=await r.json();if(r.status!==409||!e.error_summary?.startsWith('path/not_found'))throw Error('Kunde inte läsa Dropbox')}let changed=!received;received=true;for(let [k,v] of Object.entries(remote)){if(v&&typeof v.t==='number'&&(!state[k]||v.t>state[k].t)){state[k]=v;changed=true}}if(changed){save();render()}let snapshot=JSON.stringify(state);r=await fetch('https://content.dropboxapi.com/2/files/upload',{method:'POST',headers:{...headers,'Content-Type':'application/octet-stream','Dropbox-API-Arg':JSON.stringify({path,mode:rev?{'.tag':'update',update:rev}:'add',autorename:false,mute:true,strict_conflict:true})},body:snapshot});if(r.ok){status('Synkroniserat '+new Date().toLocaleTimeString('sv-SE'));return}if(r.status!==409)throw Error('Kunde inte spara Dropbox')}throw Error('Synkkonflikt – försök igen')}catch(e){status('Sparat lokalt • '+e.message)}finally{busy=false;if(again){again=false;sync()}}}
 $('login').onclick=()=>login().catch(e=>status(e.message));$('sync').onclick=sync;$('logout').onclick=()=>{token=null;localStorage.removeItem(auth);status('Frånkopplad – lokala avbockningar kvar')};window.addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setInterval(()=>{if(!document.hidden&&token)sync()},30000);
 (async()=>{render();try{let p=new URLSearchParams(location.search);if(p.has('code')){let x=JSON.parse(sessionStorage.getItem('gausta-pkce')||'null');if(!x||x.s!==p.get('state'))throw Error('Ogiltig inloggningssession');await exchange({grant_type:'authorization_code',code:p.get('code'),code_verifier:x.v,redirect_uri:redirect});sessionStorage.removeItem('gausta-pkce');history.replaceState(null,'',redirect)}await sync()}catch(e){status(e.message)}})();
 </script></html>
