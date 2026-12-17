@@ -10,21 +10,21 @@ input[type=text]{flex:1;min-width:126px}
 summary{cursor:pointer;font-weight:bold;font-size:19px;padding:6px 0}
 li,p{line-height:1.5;margin:8px 0}ol,ul{padding-left:22px}
 #undo{position:sticky;bottom:6px;background:#193e2e;padding:6px;border-radius:8px}
-</style><header><small>20–27 DEC / NORGE / VOL. 14.1</small><h1>GAUSTA<br>CHRISTMAS</h1><b class="banner">CHRISTMAS IS MASSIVE</b><svg viewBox="0 0 350 100" preserveAspectRatio="none"><path d="M0 100L70 30 110 75 185 4 260 75 305 35 350 100Z" fill="#789681"/><path d="M45 55L70 30 91 51 70 45 60 56ZM145 44L185 4 222 40 190 30 177 43 170 32Z" fill="#fff4d8"/></svg><a class="btn" href="https://open.spotify.com/search/Merry%20Junglistmas%20Stereo%20Nuttah" target="_blank" rel="noopener">▶ Spotify – Merry Junglistmas (sökning)</a><button id="login">Anslut Dropbox</button><button id="sync">Synka nu</button><button id="logout">Koppla från</button><small id="status" role="status"></small></header><nav id="nav"></nav><main id="main"></main><script src="recept.js"></script><script>
+</style><header><small>20–27 DEC / NORGE / VOL. 14.2</small><h1>GAUSTA<br>CHRISTMAS</h1><b class="banner">CHRISTMAS IS MASSIVE</b><svg viewBox="0 0 350 100" preserveAspectRatio="none"><path d="M0 100L70 30 110 75 185 4 260 75 305 35 350 100Z" fill="#789681"/><path d="M45 55L70 30 91 51 70 45 60 56ZM145 44L185 4 222 40 190 30 177 43 170 32Z" fill="#fff4d8"/></svg><a class="btn" href="https://open.spotify.com/search/Merry%20Junglistmas%20Stereo%20Nuttah" target="_blank" rel="noopener">▶ Spotify – Merry Junglistmas (sökning)</a><button id="login">Anslut Dropbox</button><button id="sync">Synka nu</button><button id="logout">Koppla från</button><small id="status" role="status"></small></header><nav id="nav"></nav><main id="main"></main><script src="recept.js"></script><script>
 const key='83pdfbnb5mmek7q',redirect='https://snoleoparden74-cmd.github.io/gausta-christmas/',path='/status.json',store='gausta13-status',auth='gausta13-auth';
 let state=JSON.parse(localStorage.getItem(store)||'{}'),token=JSON.parse(localStorage.getItem(auth)||'null'),busy=false,again=false,received=false,tab=0;
 const data=[
-['Meny',{'Sön 20':['Citronpasta med smörstekt lax och champagne'],'Mån 21':['Lammentrecôte, Peka, rödvinssås, haricots verts'],'Tis 22':['Fylld kyckling med rotfrukter'],'Ons 23':['Ryggbiff, krossad potatis, bearnaise'],'Tor 24':['Julbord lunch','Citronlinguine med pilgrimsmusslor kväll'],'Fre 25':['Lammstek, Peka, rödvinssås'],'Lör 26':['Salsicciapasta'],'Sön 27':['Hemresa']}],
-['Veckoplan',{'Tis 15':['Handla torrvaror och frysvaror','Frys bröd'],'Ons 16':['Laga köttfärssås','Frys fyra portionspåsar'],'Tor 17':['Laga kycklingfyllning och frys','Mät upp kavringens torrvaror'],'Fre 18':['Handla färskvaror','Frys kylklampar'],'Lör 19':['Packa kök, skidor och torrvaror','Kontrollera tull och väglag','Ladda EX90 och förkyl boxar'],'Sön 20':['07.00 packa kylvaror','07.15 packa frysvaror','08.00 avresa','Vid ankomst lägg mat i kyl/frys','Tina kyckling och lammentrecôte'],'Mån 21':['Handla i Norge','Tina fyllning'],'Tis 22':['Tina ryggbiff'],'Ons 23':['Baka kavring','Tina lammstek och skaldjur enligt förpackning'],'Tor 24':['Gör julbord till lunch','Laga linguine på kvällen'],'Fre 25':['Tina salsiccia'],'Lör 26':['Förbered färdkost och packning']}],
+['Meny',{'Sön 20':['Citronpasta med smörstekt lax och champagne'],'Mån 21':['Lammentrecôte, Peka, rödvinssås, haricots verts'],'Tis 22':['Fylld kyckling med rotfrukter'],'Ons 23':['Ryggbiff, krossad potatis, bearnaise'],'Tor 24':['Julbord lunch','Citronlinguine med pilgrimsmusslor kväll'],'Fre 25':['Lammracks med vitlök, rosmarin och citron, Peka, rödvinssås och grön sparris'],'Lör 26':['Salsicciapasta'],'Sön 27':['Hemresa']}],
+['Veckoplan',{'Tis 15':['Handla torrvaror och frysvaror','Frys bröd'],'Ons 16':['Laga köttfärssås','Frys fyra portionspåsar'],'Tor 17':['Laga kycklingfyllning och frys','Mät upp kavringens torrvaror'],'Fre 18':['Handla färskvaror','Frys lammracks direkt om de köps färska och kan frysas','Frys kylklampar'],'Lör 19':['Packa kök, skidor och torrvaror','Kontrollera tull och väglag','Ladda EX90 och förkyl boxar'],'Sön 20':['07.00 packa kylvaror','07.15 packa frysvaror','08.00 avresa','Vid ankomst lägg mat i kyl/frys','Tina kyckling och lammentrecôte'],'Mån 21':['Handla i Norge','Tina fyllning'],'Tis 22':['Tina ryggbiff'],'Ons 23':['Baka kavring','Tina skaldjur enligt förpackning'],'Tor 24':['Lägg frysta lammracks i kylen för upptining till juldagen','Gör julbord till lunch','Laga linguine på kvällen'],'Fre 25':['Tina salsiccia'],'Lör 26':['Förbered färdkost och packning']}],
 ['Recept',{'Sön – citronpasta, 2 vuxna':['300 g lax, 180 g tagliatelle, 1 dl crème fraiche, citron, 65 g spenat, vitlök, 30 g parmesan, gräslök, smör','Koka pasta, spara vatten. Stek laxbitar genomstekta. Fräs vitlök, tillsätt crème fraiche, citron, spenat och parmesan. Vänd ner pasta och toppa med lax.'],'Mån – lammentrecôte':['600–800 g kött, 800 g Peka, 2–3 dl sås, 250 g bönor, smör, rosmarin','Värm gratäng och sås. Bryn kött och tillaga till 63 °C med minst 3 min vila för hel intakt bit. Koka bönor.'],'Tis – kyckling':['1,5–1,8 kg kyckling, fyllning, 50 g smör, 600 g potatis, 300 g morot, 200 g palsternacka','Fyll löst precis före tillagning. Ugn 180 °C ca 90–120 min. Rotfrukter sista 45–60 min. Minst 74 °C i kyckling och fyllning.'],'Ons – ryggbiff':['600–800 g kött, 800 g potatis, olja, smör, bearnaise, sallad','Koka potatis, krossa, rosta 225 °C 25–35 min. Stek kött, 63 °C och minst 3 min vila för hel intakt bit.'],'Tor – linguine, 2 vuxna':['140 g linguine, 300 g pilgrimsmusslor, halv lök, vitlök, chili, 250 g sparris, halv citron, 0,5 dl vin, 1 dl grädde, persilja, smör','Koka pasta. Fräs lök, chili, vitlök och sparris. Tillsätt vin, citron och grädde. Stek musslor separat tills tillagade. Blanda pasta och sås.'],'Fre – lammstek':['1–1,5 kg lammstek, 800 g Peka, 2–3 dl sås, vitlök, rosmarin, olja','Bryn och ugnsstek 150 °C med termometer. Hel intakt stek 63 °C och minst 3 min vila. Vila 15–20 min.'],'Lör – salsiccia':['400 g pasta, 400–500 g salsiccia, 250 g vardera svamp, sparris och tomater, vitlök, 75 g parmesan','Stek korvfärs genomstekt, ca 71 °C. Bryn grönsaker. Blanda med pasta, olja, parmesan och pastavatten. Ingen grädde.'],'Extra – köttfärssås':['1 kg färs, 2 lökar, 3 vitlöksklyftor, 3 x 400 g tomater, 3 msk puré, 2 dl vatten, buljong, oregano, timjan','Bryn och sjud 40–60 min. Kyl snabbt och frys i fyra påsar.'],'Extra – kycklingfyllning':['1 morot, 1 palsternacka, 100 g rotselleri, schalottenlök, 2 vitlöksklyftor, 8 soltorkade tomater, timjan, rosmarin, citron','Tärna 3–5 mm, fräs 8–10 min, tillsätt örter och tomater. Kyl snabbt och frys.']}],
 ['Tisdag',{'Torrvaror':['Tagliatelle','Linguine','Spaghetti 1 kg','Makaroner 1 kg','Pasta 400 g','Havregryn 1 kg','Kaffe 500 g','Äppelmos','Kanel','Ketchup','Julsenap','Ponzu','Kapris','Olivolja','Kryddor','Råsocker'],'Kavring':['Mörk sirap 4 dl','Bikarbonat','Vetemjöl special 4 dl','Rågsikt 8 dl','Ströbröd'],'Julvaror':['Hönökaka 4 paket','Vörtbröd 2','Sill 2 burkar','Ansjovis minst 100 g avrunnen'],'Förberedelser':['Nötfärs 1 kg om saknas','Krossade tomater 3 x 400 g','Tomatpuré','Buljong','Gul lök 2','Vitlök','Morot','Palsternacka','Rotselleri','Schalottenlök 2','Soltorkade tomater','Citron','Timjan och rosmarin'],'Frys och hållbart':['Pilgrimsmusslor 300 g','Köttbullar 1 kg om saknas','Uddevallare 2 paket','Annan korv 2 paket','Haricots verts 250 g','Fryst persilja, dill och gräslök','Fryst sparris 500 g','Peka 1,6 kg','Rödvinssås 4–6 dl','Bearnaise 2–3 dl'],'Dryck':['Juice 4 l','Champagne','Matlagningsvin','Övrig dryck']}],
-['Fredag',{'Färskvaror':['Laxfilé 300 g','Babyspenat 65 g','Crème fraiche 3 dl','Citron 2','Vitlök','Parmesan minst 125 g','Smör 500 g','Skinka 400 g','Julskinka 500 g','Hushållsost 500 g–1 kg','Bregott 600 g','Ägg ca 36','Mjölk 1 l','Filmjölk 6 dl','Grädde 3 dl','Sashimilax 250–300 g','Salladslök','Rödlök','Gul lök','Chili','Salsiccia 400–500 g','Palsternacka 200 g']}],
+['Fredag',{'Färskvaror':['Laxfilé 300 g','Babyspenat 65 g','Crème fraiche 3 dl','Citron 2','Vitlök','Parmesan minst 125 g','Smör 500 g','Skinka 400 g','Julskinka 500 g','Hushållsost 500 g–1 kg','Bregott 600 g','Ägg ca 36','Mjölk 1 l','Filmjölk 6 dl','Grädde 3 dl','Sashimilax 250–300 g','Salladslök','Rödlök','Gul lök','Chili','Salsiccia 400–500 g','Palsternacka 200 g'],'Frysvaror till juldagen':['Lammracks 1–1,2 kg','Fryst grön sparris 250 g extra (750 g totalt)']}],
 ['Norge',{'Pose & Sekk':['Potatis 3 kg','Morötter 1 kg','Mjölk','Sallad','Frukt','Gul lök vid behov','Champinjoner 250 g','Körsbärstomater 250 g','Extra dryck och färdkost']}],
 ['Julbord',{'Minifrestelser – 8 st':['5 potatisar, schalottenlök, smör, 25 g ansjovis, ägg, 1,5 dl grädde, vitpeppar, ströbröd, råsocker','Strimla potatis, fräs lök, blanda och grädda i muffinsformar 175 °C 30–40 min tills mjuka. Kontrollera Tasteline-original.'],'Gubbröra':['3 ägg, rödlök, 60–75 g ansjovis, 0,5 dl crème fraiche, kapris, dill, gräslök','Hacka, blanda och kyl.'],'Sashimi':['250–300 g lax avsedd för rå konsumtion, ponzu, salladslök','Skiva kall lax, toppa med salladslök, servera ponzu separat.'],'Kavring – baka i stugan':['6 dl filmjölk, 4 dl mörk sirap, 2,5 tsk bikarbonat, 4 dl vetemjöl special, 8 dl rågsikt, salt','Blanda, fördela i två smorda bröade formar, 180 °C ca 60 min. Kontrollera Tasteline-original.'],'Övrigt':['Sill, julskinka, senap, ost, smör, vörtbröd']}],
 ['Frukost & lunch',{'Frukost':['Hönökaka, vörtbröd, skinka, ost, ägg, gröt, juice, kaffe'],'Lunch':['Korv och stekt ägg','Köttbullar och makaroner','Köttfärssås och spaghetti','Julsmörgåsar och rester'],'Barnmiddagar':['Korv, köttbullar eller köttfärssås med pasta']}],
-['Packa',{'Frys':['Lammentrecôte','Ryggbiff','Lammstek','Hel kyckling','Köttfärssås','Kycklingfyllning','Pilgrimsmusslor','Sashimilax','Frysta örter och grönsaker'],'Kyl':['Söndagens lax','Korv och salsiccia','Peka','Mejeri','Ägg','Skinka och ost','Sill och ansjovis','Babyspenat'],'Torrt':['Bröd','Kavringens ingredienser','Pasta','Havregryn','Kaffe','Juice','Champagne och vin','Såser och kryddor','Lök och citron'],'Resa':['Skidor, pjäxor, stavar','Hjälmar och goggles','Skidkläder och underställ','Laddkabel och laddare','Färdkost och vatten']}],
+['Packa',{'Frys':['Lammentrecôte','Ryggbiff','Hel kyckling','Köttfärssås','Kycklingfyllning','Pilgrimsmusslor','Sashimilax','Frysta örter och grönsaker'],'Kyl':['Söndagens lax','Korv och salsiccia','Peka','Mejeri','Ägg','Skinka och ost','Sill och ansjovis','Babyspenat'],'Torrt':['Bröd','Kavringens ingredienser','Pasta','Havregryn','Kaffe','Juice','Champagne och vin','Såser och kryddor','Lök och citron'],'Resa':['Skidor, pjäxor, stavar','Hjälmar och goggles','Skidkläder och underställ','Laddkabel och laddare','Färdkost och vatten']}],
 ['Kök',{'Utrustning':['Kockkniv','Filékniv','Skalkniv','2 skärbrädor','Skalare','Rivjärn','Stekpanna','Tång och stekspade','Termometer','Muffinsplåt och formar','2 brödformar','Bunke och slev','Decilitermått','Steksnöre','Ugnsform','Durkslag','Vinöppnare och glas'],'Förbrukning':['Två kylboxar','Kylklampar','Kyltermometer','Folie','Bakplåtspapper','Plastfolie','Fryspåsar','Matlådor','Handdukar','Diskmedel','Hushållspapper']}],
-['Kylkedja',{'Transport':['Förkyl boxar','Packa fryst och kylt separat','Håll kylvaror högst +4 °C','Öppna inte boxar på vägen','Lägg direkt i kyl/frys vid ankomst'],'Upptining':['Sön: kyckling och lammentrecôte','Mån: fyllning','Tis: ryggbiff','Ons: lammstek, musslor och sashimilax enligt förpackning','Fre: salsiccia']}]];
+['Kylkedja',{'Transport':['Förkyl boxar','Packa fryst och kylt separat','Håll kylvaror högst +4 °C','Öppna inte boxar på vägen','Lägg direkt i kyl/frys vid ankomst'],'Upptining':['Sön: kyckling och lammentrecôte','Mån: fyllning','Tis: ryggbiff','Ons: musslor och sashimilax enligt förpackning','Tor: tina lammracks i kyl på ett fat längst ner','Fre: salsiccia']}]];
 const $=id=>document.getElementById(id),status=s=>$('status').textContent=s;
 function save(){localStorage.setItem(store,JSON.stringify(state))}
 const editable=new Set(['Veckoplan','Tisdag','Fredag','Norge','Julbord','Frukost & lunch','Packa','Kök','Kylkedja'])
@@ -45,6 +45,7 @@ function commit(){
   sync()
 }
 function destination(group,text){
+  if(group==='Frysvaror till juldagen')return freeze
   if(group==='Förberedelser')return home
   if(/^(Hönökaka|Vörtbröd|Pilgrimsmusslor|Köttbullar|Haricots|Fryst|Sashimilax|Salsiccia)/.test(text))return freeze
   if(/^(Gul lök|Vitlök|Rödlök)/.test(text))return dry
@@ -52,11 +53,25 @@ function destination(group,text){
   return dry
 }
 // Behåll ursprunglig identitet oavsett visningsnamn och flik.
+const spices=[
+  'Torkad rosmarin • 3 tsk (1 till lammentrecôte och 2 till lammracks)',
+  'Torkad timjan • 1 tsk till lammracks',
+  'Svartpeppar • ta med en kvarn eller 2 tsk malen',
+  'Malen vitpeppar • 1 krm till minifrestelserna',
+  'Salt • cirka 1 dl inklusive pastavatten'
+]
+const spiceId='Tisdag|Torrvaror|Kryddor'
+const captions={
+  [spiceId]:'Kryddor till stugan • torkad rosmarin 3 tsk, torkad timjan 1 tsk, svartpeppar 2 tsk, vitpeppar 1 krm och salt 1 dl',
+  'Tisdag|Torrvaror|Kanel':'Malen kanel • cirka 2 tsk till frukostgröten',
+  'Tisdag|Förberedelser|Timjan och rosmarin':'Hemma • torkad timjan 2 tsk, rosmarin 1 tsk, oregano 2 tsk och svartpeppar 2 krm'
+}
 function originals(name){
   const groups=data.find(([n])=>n===name)[1]
   const rows=Object.entries(groups).flatMap(([group,items])=>items.map(text=>({
     group,text,id:[name,group,text].join('|'),dest:destination(group,text)
   })))
+  for(const r of rows)r.caption=captions[r.id]
   for(const [key,{v}] of Object.entries(state)){
     if(key.startsWith('egen|')&&v?.name===name&&typeof v.text==='string')
       rows.push({...v,id:key})
@@ -72,14 +87,21 @@ const aliases={
 }
 function packing(bought){
   const rows=originals('Packa').filter(r=>r.id.startsWith('egen|')||r.group==='Resa'||
-    ['Lammentrecôte','Ryggbiff','Lammstek','Hel kyckling','Köttfärssås','Kycklingfyllning'].includes(r.text))
+    ['Lammentrecôte','Ryggbiff','Hel kyckling','Köttfärssås','Kycklingfyllning'].includes(r.text))
   for(const r of rows)r.group=packGroups[r.group]||r.group
   for(const r of bought){
     if(!destinations.slice(0,3).includes(r.dest))continue
+    if(r.id===spiceId){
+      for(const text of spices){
+        const id='Packa|Kryddor|'+text.split(' • ')[0]
+        if(!deleted(id))rows.push({id,text,group:dry})
+      }
+      continue
+    }
     const alias=!r.id.startsWith('egen|')&&aliases[r.text]
     const id=alias?'Packa|'+alias:'packning|'+r.id
     if(!deleted(id)&&!rows.some(x=>normalize(x.text)===normalize(r.text)))
-      rows.push({id,text:r.text,group:r.dest})
+      rows.push({id,text:r.text,caption:r.caption,group:r.dest})
   }
   // Äldre samlingsrader är kvitton, inte bevis på att varje delvara packats.
   return rows
@@ -216,11 +238,17 @@ function render(){
   if(name==='Fredag')main.append(element('p','Här ingår det som återstår från tisdagen. Överflyttade köp kan avmarkeras här. Förberedelser används hemma.'))
   if(name==='Packa')main.append(element('p','Inköpta varor visas här. Bocka av först när du har packat. Se även Kök för köksutrustning.'))
   if(name==='Fredag'&&checked('Tisdag|Förberedelser|Vitlök')&&!deleted('Tisdag|Förberedelser|Vitlök')&&!checked('Fredag|Färskvaror|Vitlök'))
-    main.append(element('p','Vitlök är inköpt. Kontrollera att det räcker även till stugan efter förberedelserna hemma.'))
+    main.append(element('p','Vitlök är inköpt. Lägg undan 7 klyftor till stugan efter förberedelserna hemma.'))
   for(const group of groups){
     const sec=element('section')
     sec.append(element('h2',group))
     for(const r of rows.filter(r=>r.group===group))sec.append(rowElement(r,edit))
+    if(name==='Packa'&&group===dry&&!checked(spiceId)&&!deleted(spiceId)){
+      sec.append(element('h3','Kryddor att kontrollera'))
+      const list=element('ul')
+      for(const text of spices)list.append(element('li',text))
+      sec.append(list,element('p','Bocka av Kryddor under Fredag när du har allt hemma. Då kan du packa varje krydda separat.'))
+    }
     if(edit){
       const f=addForm(name,group)
       f.dataset.key=name+'|'+group

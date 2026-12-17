@@ -1,26 +1,26 @@
 // Titel, portioner, ingredienser, förberedelse, därefter ett steg per rad.
 const recipes=[
 ['Sön 20 • Citronpasta med smörstekt lax','2 vuxna',
-'180 g tagliatelle | 300 g laxfilé | 1 dl crème fraîche | 65 g babyspenat | ½ citron | 1 vitlöksklyfta | 30 g parmesan | 2 msk gräslök | 20 g smör | 2 krm salt och 1 krm peppar',
+'180 g tagliatelle | 300 g laxfilé | 1 dl crème fraîche | 65 g babyspenat | ½ citron | 1 vitlöksklyfta | 30 g parmesan | 2 msk gräslök | 20 g smör | 2 krm salt och 1 krm svartpeppar',
 'Skär laxen i 3 cm stora bitar. Riv citronskal och ost. Hacka vitlök och gräslök.',
 'Koka pastan i saltat vatten enligt paketet, cirka 8–10 min. Spara 1 dl pastavatten.',
 'Salta och peppra laxen. Stek i smör på medelvärme 4–6 min till 63 °C i mitten. Lyft upp.',
 'Fräs vitlöken 30 sek. Rör ner crème fraîche, skal och spenat. Sjud 2 min. Vänd ner pasta och ost, späd med pastavatten och smaka av med citronsaft. Toppa med lax och gräslök.'],
 ['Mån 21 • Lammentrecôte','4 portioner',
-'600–800 g lammentrecôte i fyra skivor | 800 g Peka potatisgratäng | 2–3 dl färdig rödvinssås | 250 g haricots verts | 25 g smör | 1 tsk rosmarin | 1 tsk salt och 2 krm peppar',
+'600–800 g lammentrecôte i fyra skivor | 800 g Peka potatisgratäng | 2–3 dl färdig rödvinssås | 250 g haricots verts | 25 g smör | 1 tsk torkad rosmarin | 1 tsk salt och 2 krm svartpeppar',
 'Tina köttet i kyl. Torka av och krydda. Värm ugnen enligt gratängens förpackning.',
 'Värm gratängen enligt paketet, vanligtvis cirka 20–25 min vid 200 °C.',
 'Stek köttet i halva smöret med rosmarin på medelhög värme cirka 3–5 min per sida till minst 63 °C för hel köttbit. Vila minst 3 min.',
 'Koka bönorna enligt paketet, cirka 5 min. Häll av och vänd i resten av smöret. Värm såsen på låg värme 3–5 min. Servera tillsammans.'],
 ['Tis 22 • Fylld kyckling med rotfrukter och steksky','4 portioner',
-'1 hel kyckling, 1,5–1,8 kg | 1 sats tinad kycklingfyllning, se nedan | 50 g smör | 600 g potatis | 300 g morötter | 200 g palsternacka | 1 msk olivolja | 1 dl vatten | 1 tsk salt och 2 krm peppar',
+'1 hel kyckling, 1,5–1,8 kg | 1 sats tinad kycklingfyllning, se nedan | 50 g smör | 600 g potatis | 300 g morötter | 200 g palsternacka | 1 msk olivolja | 1 dl vatten | 1 tsk salt och 2 krm svartpeppar',
 'Tina fågel och fyllning helt i kyl. Sätt ugnen på 180 °C. Skär rotfrukterna i jämna klyftor.',
 'Fyll kycklingen löst precis före stekning. Lägg överskott i egen ugnsform. Gnid in fågeln med smör, salt och peppar. Lägg med bröstet uppåt i en form med vattnet.',
 'Stek direkt i nedre delen av ugnen cirka 90–120 min. Vänd rotfrukterna i olja och rosta på separat plåt de sista 45–60 min. Vänd efter halva tiden.',
 'Mät i tjockaste delen av bröst och lår utan att nudda ben samt mitt i fyllningen. Alla delar, även extra fyllning, ska nå minst 74 °C. Fortsätt annars steka och mät igen.',
 'Låt vila 10 min. Sila skyn, koka upp och servera med fågeln, fyllningen och rotfrukterna.'],
 ['Ons 23 • Ryggbiff med krossad potatis','4 portioner',
-'600–800 g ryggbiff i 4 skivor | 800 g små potatisar | 2 msk olivolja | 20 g smör | 2–3 dl färdig bearnaise | 150 g sallad | 1 tsk salt och 2 krm peppar',
+'600–800 g ryggbiff i 4 skivor | 800 g små potatisar | 2 msk olivolja | 20 g smör | 2–3 dl färdig bearnaise | 150 g sallad | 1 tsk salt och 2 krm svartpeppar',
 'Sätt ugnen på 225 °C. Skrubba potatisen, skölj salladen och torka det tinade köttet.',
 'Koka potatisen mjuk i 15–20 min. Låt ånga av och tryck till med ett glas på en plåt.',
 'Ringla över olja och salta. Rosta 25–35 min tills kanterna är krispiga.',
@@ -38,12 +38,16 @@ const recipes=[
 'Fräs lök, vitlök, chili och sparris i hälften av smöret på medelvärme 3–5 min. Tillsätt vin och koka 2 min. Häll i grädde och sjud 3 min.',
 'Salta musslorna. Stek i resten av smöret i het panna cirka 1–2 min per sida tills fasta och ogenomskinliga, 63 °C.',
 'Vänd pastan i såsen. Späd med kokvatten och smaka av med skal och citronsaft. Toppa med musslor och persilja.'],
-['Fre 25 • Lammstek med vitlök och rosmarin','4–6 portioner',
-'1–1,5 kg benfri lammstek | 3 vitlöksklyftor | 2 tsk torkad rosmarin | 2 msk olivolja | 1½ tsk salt och 2 krm peppar | 800 g Peka potatisgratäng | 2–3 dl färdig rödvinssås',
-'Tina helt i kyl. Värm ugnen till 150 °C. Pressa vitlöken och blanda med rosmarin och halva oljan.',
-'Salta och peppra steken. Bryn runt om i resten av oljan 5–8 min. Gnid in med örtoljan.',
-'Stek i ugn med termometern i mitten cirka 60–100 min, till minst 63 °C för hel intakt bit. Låt vila under löst lagd folie 20–25 min.',
-'Värm gratängen enligt paketet under vilan, ofta 200 °C i 20–25 min. Värm såsen försiktigt 3–5 min. Skiva köttet tvärs över fibrerna.'],
+['Fre 25 • Lammracks med vitlök, rosmarin och citron','4 portioner • cirka 45 minuter',
+'1–1,2 kg lammracks med ben | 3 vitlöksklyftor | 2 tsk torkad rosmarin | 1 tsk torkad timjan | finrivet skal av ½ citron | 2 msk olivolja | 30 g smör | 1 tsk salt | ½ tsk svartpeppar | 800 g Peka potatisgratäng | 2–3 dl färdig rödvinssås | 250 g grön sparris',
+'Tina helt i kyl från julafton. Torka av köttet och skåra fettkappan ytligt. Salta och peppra. Sätt ugnen på 175 °C.',
+'Planera gratängen efter förpackningens tid och temperatur. Kräver den högre värme kan du värma den först och hålla den varm under folie medan köttet steks.',
+'Smula rosmarin och timjan. Blanda med pressad vitlök, citronskal och 1 msk olivolja.',
+'Hetta upp resten av oljan. Bryn fettsidan i 3 min och övriga sidor 1–2 min vardera. Lägg i 20 g smör och ös köttet.',
+'Lägg i en ugnsform med fettsidan uppåt. Bred på örtblandningen. Stick termometern i den tjockaste delen utan att nudda ben.',
+'Stek i 175 °C cirka 15–25 min tills varje hel, intakt köttbit nått minst 63 °C. Låt vila under löst lagd folie 10 min.',
+'Värm såsen på låg värme 3–5 min. Tillaga sparrisen enligt förpackningen och stek den i resterande 10 g smör på medelhög värme 2–3 min.',
+'Skär mellan benen och servera med potatisgratäng, rödvinssås och smörstekt sparris.'],
 ['Lör 26 • Salsicciapasta','4 portioner',
 '400 g pasta | 400–500 g salsiccia | 250 g champinjoner | 250 g grön sparris | 250 g körsbärstomater | 2 vitlöksklyftor | 75 g parmesan | 2 msk olivolja | 1–2 dl pastavatten',
 'Ta av korvskinnet. Skiva svampen och vitlöken, dela sparrisen och halvera tomaterna. Riv osten.',
@@ -57,7 +61,7 @@ const recipes=[
 'Fräs rotfrukter och lök i olja på medelvärme 8–10 min. Rör ner vitlök, tomat och örter och fräs 2 min. Blanda i skalet.',
 'Kyl snabbt i ett tunt lager över kallt vattenbad. Förpacka, märk och frys vid −18 °C. Tina i kyl och följ kycklingreceptet. Fyllningens mitt ska nå 74 °C.'],
 ['Hemma • Köttfärssås','8 portioner i 4 portionspåsar',
-'1 kg nötfärs | 2 gula lökar | 3 vitlöksklyftor | 3 × 400 g krossade tomater | 3 msk tomatpuré | 2 dl vatten | 1 buljongtärning | 2 tsk oregano | 1 tsk timjan | 2 msk olivolja | 2 krm peppar',
+'1 kg nötfärs | 2 gula lökar | 3 vitlöksklyftor | 3 × 400 g krossade tomater | 3 msk tomatpuré | 2 dl vatten | 1 buljongtärning | 2 tsk torkad oregano | 1 tsk torkad timjan | 2 msk olivolja | 2 krm svartpeppar',
 'Finhacka lök och vitlök. Lägg fram fyra fryspåsar.',
 'Bryn färsen i omgångar i olja på hög värme 4–5 min per omgång. Lägg i en gryta.',
 'Fräs lök på medelvärme 4 min. Tillsätt vitlök och puré i 1 min. Lägg i grytan med tomater, vatten, buljong och kryddor.',
@@ -108,7 +112,7 @@ function showRecipes(main){
     ingredients.split(' | ').forEach(s=>items.append(element('li',s)))
     steps.forEach(s=>order.append(element('li',s)))
     d.append(items,element('b','Förberedelser'),element('p',prep),element('b','Gör så här'),order)
-    const old=previous[[0,1,2,3,null,4,5,6,8,7][i]]
+    const old=previous[[0,1,2,3,null,4,null,6,8,7][i]]
     ;['Ingredienser framtagna','Tillagning klar'].forEach((text,j)=>{
       const id=old?'Recept|'+old[0]+'|'+old[1][j]:'Recept|'+title+'|'+j
       d.append(rowElement({id,text},false))
